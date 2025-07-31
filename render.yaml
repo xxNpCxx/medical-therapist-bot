@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: medical-therapist-bot
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ADMIN_USER_ID
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: medical-bot-db
+          property: connectionString
+      - key: WEBHOOK_URL
+        value: https://medical-therapist-bot.onrender.com
+      - key: OPENAI_API_KEY
+        sync: false
+
+databases:
+  - name: medical-bot-db
+    databaseName: medical_bot
+    user: medical_bot_user 
